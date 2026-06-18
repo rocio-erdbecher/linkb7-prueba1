@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tern Link B7</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 14px; }
+    body { font-family: 'Inter', sans-serif; color: #0A0A0A; background: #fff; overflow-x: hidden; }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 64px;
+    }
+
+    :root {
+      --verde: #1A3C2E;
+      --amarillo: #F5C400;
+      --blanco: #FFFFFF;
+      --gris: #F4F4F2;
+      --negro: #0A0A0A;
+    }
+
+    /* ===== NAVBAR ===== */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      padding: 18px 44px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: linear-gradient(to bottom, rgba(245,196,0,0.15) 0%, transparent 100%);
+      transition: background 0.3s, padding 0.3s;
+    }
+    nav.scrolled {
+      background: rgba(26,60,46,0.97);
+      backdrop-filter: blur(8px);
+    }
+    .nav-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.9rem;
+      color: var(--blanco);
+      letter-spacing: 2px;
+      text-decoration: none;
+    }
+    .nav-links { display: flex; gap: 24px; list-style: none; }
+    .nav-links a {
+      color: var(--blanco);
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+      opacity: 0.9;
+      transition: color 0.2s, opacity 0.2s;
+    }
+    .nav-links a:hover { color: var(--amarillo); opacity: 1; }
+    .nav-toggle { display: none; flex-direction: column; gap: 4px; cursor: pointer; background: none; border: none; }
+    .nav-toggle span { display: block; width: 20px; height: 1.5px; background: var(--blanco); border-radius: 2px; }
+
+    /* ===== HERO ===== */
+    #hero {
+      position: relative;
+      height: 100vh;
+      min-height: 500px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background-image: url('img/hero-bici.png');
+      background-size: cover;
+      background-position: 50% center;
+    }
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.25) 0%, transparent 60%);
+    }
+    .hero-title {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 2;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(5rem, 16vw, 12rem);
+      line-height: 0.85;
+      color: var(--amarillo);
+      letter-spacing: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14vw;
+      width: 100%;
+      padding: 0 40px;
+    }
+
+    /* ===== DESCRIPCIÓN ===== */
+    #descripcion {
+      background: var(--gris);
+      padding: 72px 0;
+    }
+    #descripcion .container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: center;
+    }
+    .desc-text h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.35rem;
+      font-weight: 400;
+      color: var(--verde);
+      letter-spacing: 1px;
+      margin-bottom: 14px;
+      line-height: 1.05;
+    }
+    .desc-text p {
+      font-size: 0.88rem;
+      line-height: 1.75;
+      color: #444;
+      margin-bottom: 22px;
+      max-width: 400px;
+    }
+    .desc-items { display: flex; flex-direction: column; gap: 10px; }
+    .desc-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.85rem;
+      color: #222;
+      font-weight: 600;
+    }
+    .desc-item::before {
+      content: '';
+      flex-shrink: 0;
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: var(--verde);
+      margin-top: 5px;
+    }
+    .desc-image {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    .desc-image::before {
+      content: '';
+      position: absolute;
+      width: 108%; height: 108%;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(245,196,0,0.45) 0%, rgba(245,196,0,0.18) 52%, transparent 74%);
+    }
+    .desc-image img {
+      width: 100%;
+      max-width: 460px;
+      position: relative;
+      z-index: 1;
+      filter: drop-shadow(0 12px 28px rgba(0,0,0,0.1));
+    }
+
+    /* ===== SPECS ===== */
+    #specs {
+      background: var(--verde);
+      padding: 52px 0;
+    }
+    .specs-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+    .spec-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 0 12px;
+    }
+    .spec-icon {
+      width: 40px; height: 40px;
+      margin-bottom: 12px;
+    }
+    .spec-icon svg {
+      width: 100%; height: 100%;
+      stroke: var(--blanco);
+      fill: none;
+      stroke-width: 1.3;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .spec-value {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--blanco);
+      margin-bottom: 4px;
+    }
+    .spec-label {
+      font-size: 0.72rem;
+      color: rgba(255,255,255,0.65);
+      font-weight: 400;
+    }
+
+    /* ===== TECNOLOGÍAS ===== */
+    #tecnologias {
+      background: var(--blanco);
+      padding: 80px 0;
+    }
+    .section-eyebrow {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--amarillo);
+      margin-bottom: 8px;
+      text-align: center;
+    }
+    .section-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.45rem;
+      font-weight: 400;
+      color: var(--verde);
+      letter-spacing: 1px;
+      margin-bottom: 48px;
+      text-align: center;
+    }
+    .tech-wrapper {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 480px;
+    }
+    .tech-bike {
+      width: 76%;
+      max-width: 760px;
+      position: relative;
+      z-index: 2;
+    }
+    .tech-bike img { width: 100%; display: block; filter: drop-shadow(0 12px 32px rgba(0,0,0,0.08)); }
+    .tech-points { position: absolute; inset: 0; z-index: 5; pointer-events: none; }
+    .tech-point {
+      position: absolute;
+      display: flex;
+      align-items: center;
+      pointer-events: all;
+      cursor: pointer;
+      z-index: 6;
+    }
+    .tech-point[data-id="1"] { top: 15%; right: 62%; }
+    .tech-point[data-id="2"] { top: 58%; right: 66%; }
+    .tech-point[data-id="3"] { top: 15%; left: 62%; }
+    .tech-point[data-id="4"] { top: 58%; left: 64%; }
+
+    .tech-dot {
+      width: 24px; height: 24px;
+      border-radius: 50%;
+      background: var(--amarillo);
+      border: 2px solid var(--blanco);
+      box-shadow: 0 0 0 3px rgba(245,196,0,0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--negro);
+      flex-shrink: 0;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .tech-point:hover .tech-dot,
+    .tech-point.active .tech-dot {
+      transform: scale(1.15);
+      box-shadow: 0 0 0 6px rgba(245,196,0,0.2);
+    }
+    .tech-line {
+      width: 0;
+      height: 1.5px;
+      background: repeating-linear-gradient(to right, var(--amarillo) 0px, var(--amarillo) 4px, transparent 4px, transparent 9px);
+      transition: width 0.3s ease;
+      flex-shrink: 0;
+    }
+    .tech-point.active .tech-line { width: 48px; }
+    .tech-info {
+      max-width: 160px;
+      opacity: 0;
+      transform: translateX(-6px);
+      transition: opacity 0.3s, transform 0.3s;
+      background: var(--blanco);
+      border: 1px solid rgba(245,196,0,0.3);
+      border-radius: 8px;
+      padding: 10px 13px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.07);
+      pointer-events: none;
+    }
+    .tech-point[data-id="3"] .tech-info,
+    .tech-point[data-id="4"] .tech-info { transform: translateX(6px); }
+    .tech-point.active .tech-info { opacity: 1; transform: translateX(0); pointer-events: all; }
+    .tech-info h4 { font-size: 0.8rem; font-weight: 700; color: var(--negro); margin-bottom: 3px; }
+    .tech-info p { font-size: 0.72rem; color: #666; line-height: 1.5; }
+
+    /* ===== MOMENTOS ===== */
+    #momentos {
+      background: var(--gris);
+      padding: 80px 0;
+    }
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-top: 32px;
+    }
+    .card {
+      border-radius: 12px;
+      overflow: hidden;
+      cursor: pointer;
+      background: var(--blanco);
+      border: 2px solid transparent;
+      transition: border-color 0.3s, box-shadow 0.3s;
+    }
+    .card-img-wrap {
+      aspect-ratio: 3/4;
+      overflow: hidden;
+      position: relative;
+    }
+    .card-img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.45s ease; }
+    .card-placeholder {
+      width: 100%;
+      aspect-ratio: 4/3;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2.5rem;
+      background: #2a5040;
+    }
+    .card-content {
+      padding: 12px 14px 14px;
+      background: var(--blanco);
+    }
+    .card-tag { display: none; }
+    .card-title { font-family: 'Inter', sans-serif; font-size: 0.98rem; font-weight: 700; color: var(--negro); letter-spacing: 0; line-height: 1.25; text-align: center; }
+    .card:hover .card-img { transform: scale(1.05); }
+    .card:hover {
+      border-color: rgba(245,196,0,0.45);
+      box-shadow: 0 0 20px rgba(245,196,0,0.12);
+    }
+
+    /* ===== FRASE ===== */
+    #frase {
+      position: relative;
+      padding: 110px 0;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    .frase-bg {
+      position: absolute; inset: 0;
+      background-image: url('img/hero-bici.png');
+      background-size: cover;
+      background-position: center 30%;
+      filter: blur(3px) brightness(0.3);
+      transform: scale(1.05);
+    }
+    .frase-content { position: relative; z-index: 2; max-width: 780px; padding: 0 40px; }
+    .frase-quote {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.2rem, 5vw, 4rem);
+      font-weight: 400;
+      color: var(--blanco);
+      line-height: 1.15;
+      letter-spacing: 1.5px;
+    }
+
+    /* ===== ACCESORIOS ===== */
+    #accesorios { background: var(--blanco); padding: 80px 0; overflow: hidden; }
+    .carousel-wrapper { position: relative; margin-top: 32px; overflow: hidden; }
+    .carousel-track { display: flex; gap: 16px; transition: transform 0.5s cubic-bezier(0.25,0.46,0.45,0.94); }
+    .acc-card {
+      flex: 0 0 calc(33.333% - 11px);
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--gris);
+      border: 1px solid transparent;
+      transition: border-color 0.3s, box-shadow 0.3s;
+    }
+    .acc-card:hover { border-color: rgba(26,60,46,0.2); box-shadow: 0 4px 20px rgba(26,60,46,0.08); }
+    .acc-img-wrap { aspect-ratio: 3/4; overflow: hidden; background: #e8e8e6; display: flex; align-items: center; justify-content: center; }
+    .acc-img-wrap { position: relative; }
+    .acc-placeholder { font-size: 2.8rem; }
+    .acc-img-wrap img { width: 100%; height: 100%; object-fit: cover; object-position: center; transition: transform 0.4s; }
+    .acc-card:hover .acc-img-wrap img { transform: scale(1.04); }
+    .acc-info {
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: 14px;
+      z-index: 2;
+      padding: 10px 12px;
+      background: rgba(255,255,255,0.92);
+      border-radius: 8px;
+      text-align: center;
+      box-shadow: 0 8px 22px rgba(0,0,0,0.12);
+    }
+    .acc-info h4 { font-family: 'Inter', sans-serif; font-size: 0.95rem; font-weight: 700; color: var(--negro); letter-spacing: 0; margin-bottom: 0; }
+    .acc-info p { display: none; }
+    .carousel-controls { display: flex; gap: 10px; margin-top: 24px; justify-content: center; align-items: center; }
+    .carousel-btn {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      border: 1.5px solid var(--verde);
+      background: transparent;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: background 0.2s, color 0.2s;
+      color: var(--verde);
+    }
+    .carousel-btn:hover { background: var(--verde); color: var(--blanco); }
+    .carousel-btn svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 2; }
+    .carousel-dots { display: flex; gap: 6px; align-items: center; }
+    .dot { width: 6px; height: 6px; border-radius: 50%; background: #ccc; cursor: pointer; transition: background 0.2s, transform 0.2s; }
+    .dot.active { background: var(--verde); transform: scale(1.3); }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: #0f2318;
+      padding: 56px 0 0;
+      border-top: 1px solid rgba(255,255,255,0.05);
+    }
+    .footer-inner {
+      display: grid;
+      grid-template-columns: 1.6fr 1fr 1fr;
+      gap: 48px;
+      padding-bottom: 48px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .footer-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.6rem;
+      color: var(--blanco);
+      letter-spacing: 3px;
+      display: block;
+      margin-bottom: 12px;
+    }
+    .footer-tagline {
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.45);
+      line-height: 1.65;
+      margin-bottom: 20px;
+    }
+    .footer-socials { display: flex; gap: 12px; }
+    .footer-socials a {
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.15);
+      display: flex; align-items: center; justify-content: center;
+      color: rgba(255,255,255,0.5);
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .footer-socials a:hover { border-color: var(--amarillo); color: var(--amarillo); }
+    .footer-socials svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+    .footer-col h4 {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--amarillo);
+      margin-bottom: 16px;
+    }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+    .footer-col ul li { font-size: 0.78rem; color: rgba(255,255,255,0.5); }
+    .footer-col ul li a { color: rgba(255,255,255,0.5); text-decoration: none; transition: color 0.2s; }
+    .footer-col ul li a:hover { color: var(--blanco); }
+    .footer-bottom {
+      padding: 18px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .footer-bottom span { font-size: 0.68rem; color: rgba(255,255,255,0.25); }
+    .footer-bottom-links { display: flex; gap: 16px; }
+    .footer-bottom-links a { font-size: 0.68rem; color: rgba(255,255,255,0.3); text-decoration: none; transition: color 0.2s; }
+    .footer-bottom-links a:hover { color: var(--amarillo); }
+
+    /* ===== FADE UP ===== */
+    .fade-up { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+    .fade-up.delay-1 { transition-delay: 0.1s; }
+    .fade-up.delay-2 { transition-delay: 0.2s; }
+    .fade-up.delay-3 { transition-delay: 0.3s; }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 900px) {
+      .container { padding: 0 32px; }
+      .specs-grid { grid-template-columns: repeat(2,1fr); }
+      .cards-grid { grid-template-columns: repeat(2,1fr); }
+      .acc-card { flex: 0 0 calc(50% - 8px); }
+      #descripcion .container { grid-template-columns: 1fr; }
+      .desc-image { order: -1; }
+    }
+    @media (max-width: 640px) {
+      .container { padding: 0 20px; }
+      nav { padding: 12px 20px; }
+      .nav-links {        display: none; position: absolute; top: 100%; left: 0; right: 0;
+        background: rgba(26,60,46,0.98); flex-direction: column;
+        padding: 16px 20px; gap: 0;
+      }
+      .nav-links.open { display: flex; }
+      .nav-links a { padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.07); font-size: 0.85rem; }
+      .nav-toggle { display: flex; }
+      .hero-title { padding: 0 20px; gap: 22vw; }
+      .cards-grid { grid-template-columns: 1fr; }
+      .acc-card { flex: 0 0 78vw; }
+      footer { padding-top: 40px; }
+      .footer-inner { grid-template-columns: 1fr; gap: 32px; padding-bottom: 32px; }
+      .footer-bottom { flex-direction: column; gap: 8px; text-align: center; padding: 16px 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav id="navbar">
+    <a href="#hero" class="nav-logo">tern</a>
+    <button class="nav-toggle" id="navToggle" aria-label="Menú">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#hero">Inicio</a></li>
+      <li><a href="#descripcion">Acerca de</a></li>
+      <li><a href="#specs">Características</a></li>
+      <li><a href="#tecnologias">Tecnología</a></li>
+      <li><a href="#accesorios">Accesorios</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+    <h1 class="hero-title"><span>LINK</span><span>B7</span></h1>
+  </section>
+
+  <!-- DESCRIPCIÓN -->
+  <section id="descripcion">
+    <div class="container">
+    <div class="desc-text fade-up">
+      <h2>HECHA PARA TU RUTINA</h2>
+      <p>Compacta, versátil y lista para acompañarte en cada momento. La Link B7 es la bici que se adapta a vos, no al revés.</p>
+      <div class="desc-items">
+        <div class="desc-item">Menos tiempo perdido en cada recorrido.</div>
+        <div class="desc-item">Más libertad para moverte a tu manera.</div>
+      </div>
+    </div>
+    <div class="desc-image fade-up delay-2">
+      <img src="img/bici-descripcion.png" alt="Tern Link B7" />
+    </div>
+    </div>
+  </section>
+
+  <!-- SPECS -->
+  <section id="specs">
+    <div class="container">
+    <div class="specs-grid">
+      <div class="spec-item fade-up">
+        <div class="spec-icon">
+          <!-- Balanza / peso -->
+          <svg viewBox="0 0 40 40">
+            <path d="M20 6 C20 6 20 6 20 6"/>
+            <circle cx="20" cy="7" r="2.5"/>
+            <path d="M20 9.5 L20 13"/>
+            <path d="M8 13 L32 13"/>
+            <path d="M8 13 C8 13 4 22 8 28 C10 31 14 32 20 32 C26 32 30 31 32 28 C36 22 32 13 32 13"/>
+            <path d="M13 20 L27 20"/>
+            <path d="M11 24 L29 24"/>
+          </svg>
+        </div>
+        <div class="spec-value">12,1 kg</div>
+        <div class="spec-label">Fácil de transportar</div>
+      </div>
+      <div class="spec-item fade-up delay-1">
+        <div class="spec-icon">
+          <!-- Velocímetro -->
+          <svg viewBox="0 0 40 40">
+            <path d="M7 28 A14 14 0 0 1 33 28"/>
+            <path d="M20 28 L26 16"/>
+            <circle cx="20" cy="28" r="2"/>
+            <path d="M9 22 L11 23"/>
+            <path d="M12 16 L13.5 17.5"/>
+            <path d="M20 14 L20 16"/>
+            <path d="M28 16 L26.5 17.5"/>
+            <path d="M31 22 L29 23"/>
+          </svg>
+        </div>
+        <div class="spec-value">7 velocidades</div>
+        <div class="spec-label">Adaptable a distintos recorridos</div>
+      </div>
+      <div class="spec-item fade-up delay-2">
+        <div class="spec-icon">
+          <!-- Regla con flechas -->
+          <svg viewBox="0 0 40 40">
+            <path d="M6 20 L34 20"/>
+            <path d="M6 20 L10 16"/>
+            <path d="M6 20 L10 24"/>
+            <path d="M34 20 L30 16"/>
+            <path d="M34 20 L30 24"/>
+            <path d="M14 16 L14 24"/>
+            <path d="M20 16 L20 24"/>
+            <path d="M26 16 L26 24"/>
+          </svg>
+        </div>
+        <div class="spec-value">39,5×80×73 cm</div>
+        <div class="spec-label">Compacta al guardar</div>
+      </div>
+      <div class="spec-item fade-up delay-3">
+        <div class="spec-icon">
+          <!-- Reloj -->
+          <svg viewBox="0 0 40 40">
+            <circle cx="20" cy="21" r="13"/>
+            <path d="M20 12 L20 21 L26 25"/>
+            <path d="M20 8 L20 10"/>
+          </svg>
+        </div>
+        <div class="spec-value">10 segundos</div>
+        <div class="spec-label">Plegado rápido y práctico</div>
+      </div>
+    </div>
+    </div>
+  </section>
+
+  <!-- TECNOLOGÍAS -->
+  <section id="tecnologias">
+    <div class="container">
+    <h2 class="section-title fade-up">TECNOLOGÍA QUE SE ADAPTA</h2>
+    <div class="tech-wrapper">
+      <div class="tech-bike fade-up delay-2">
+        <img src="img/bicicleta-perfil.png" alt="Tern Link B7 tecnología" />
+      </div>
+      <div class="tech-points">
+        <div class="tech-point" data-id="1">
+          <div class="tech-info"><h4>Marco plegable</h4><p>Aleación de aluminio ultraliviana. Se pliega en 10 segundos.</p></div>
+          <div class="tech-line"></div>
+          <div class="tech-dot">1</div>
+        </div>
+        <div class="tech-point" data-id="2">
+          <div class="tech-info"><h4>Transmisión Shimano</h4><p>7 velocidades para cualquier terreno urbano.</p></div>
+          <div class="tech-line"></div>
+          <div class="tech-dot">2</div>
+        </div>
+        <div class="tech-point" data-id="3">
+          <div class="tech-dot">3</div>
+          <div class="tech-line"></div>
+          <div class="tech-info"><h4>Manubrio ajustable</h4><p>Altura personalizable para mayor comodidad.</p></div>
+        </div>
+        <div class="tech-point" data-id="4">
+          <div class="tech-dot">4</div>
+          <div class="tech-line"></div>
+          <div class="tech-info"><h4>Ruedas 20"</h4><p>Ágiles y estables para la dinámica de la ciudad.</p></div>
+        </div>
+      </div>
+    </div>
+    </div>
+  </section>
+
+  <!-- MOMENTOS -->
+  <section id="momentos">
+    <div class="container">
+    <h2 class="section-title fade-up delay-1">CON VOS EN CADA PLAN</h2>
+    <div class="cards-grid">
+      <div class="card fade-up">
+        <div class="card-img-wrap"><img class="card-img" src="img/bici-trabajo.png" alt="Bici para ir al trabajo" /></div>
+        <div class="card-overlay"></div>
+        <div class="card-content">
+          <h3 class="card-title">Al trabajo, sin excusas</h3>
+        </div>
+      </div>
+      <div class="card fade-up delay-1">
+        <div class="card-img-wrap"><img class="card-img" src="img/bici-perro.png" alt="Bici con tu compañero" /></div>
+        <div class="card-overlay"></div>
+        <div class="card-content">
+          <h3 class="card-title">Con tu compañero</h3>
+        </div>
+      </div>
+      <div class="card fade-up delay-2">
+        <div class="card-img-wrap"><img class="card-img" src="img/bici-ciudad.png" alt="Bici para explorar la ciudad" /></div>
+        <div class="card-overlay"></div>
+        <div class="card-content">
+          <h3 class="card-title">Explorá la ciudad</h3>
+        </div>
+      </div>
+      <div class="card fade-up delay-3">
+        <div class="card-img-wrap"><img class="card-img" src="img/bici-subte.png" alt="Subte y bici" /></div>
+        <div class="card-overlay"></div>
+        <div class="card-content">
+          <h3 class="card-title">Subte + bici, sin drama</h3>
+        </div>
+      </div>
+    </div>
+    </div>
+  </section>
+
+  <!-- FRASE -->
+  <section id="frase">
+    <div class="frase-bg"></div>
+    <div class="frase-content fade-up">
+      <p class="frase-quote">ACOMPAÑÁNDOTE EN CADA MOMENTO</p>
+    </div>
+  </section>
+
+  <!-- ACCESORIOS -->
+  <section id="accesorios">
+    <div class="container">
+    <h2 class="section-title fade-up delay-1">COMPLEMENTÁ TU RECORRIDO</h2>
+    <div class="carousel-wrapper fade-up delay-2">
+      <div class="carousel-track" id="carouselTrack">
+        <div class="acc-card">
+          <div class="acc-img-wrap"><img src="img/bici-basket.png" alt="Canasta" /><div class="acc-info"><h4>Canasta</h4><p>Práctico y seguro. Siempre a mano en cada vuelta.</p></div></div>
+        </div>
+        <div class="acc-card">
+          <div class="acc-img-wrap"><img src="img/bici-rack.png" alt="Portaequipajes trasero" /><div class="acc-info"><h4>Portaequipajes trasero</h4><p>Visibilidad total de día y de noche.</p></div></div>
+        </div>
+        <div class="acc-card">
+          <div class="acc-img-wrap"><div class="acc-placeholder">🪝</div><div class="acc-info"><h4>Portaequipajes delantero</h4><p>Llevá lo que necesitás sin sacrificar comodidad.</p></div></div>
+        </div>
+        <div class="acc-card">
+          <div class="acc-img-wrap"><div class="acc-placeholder">🔒</div><div class="acc-info"><h4>Asiento extra</h4><p>Dejala donde quieras, tranquilo.</p></div></div>
+        </div>
+        <div class="acc-card">
+          <div class="acc-img-wrap"><div class="acc-placeholder">🪖</div><div class="acc-info"><h4>Bandeja de carga</h4><p>Protección con estilo para la ciudad.</p></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="carousel-controls">
+      <button class="carousel-btn" id="prevBtn" aria-label="Anterior">
+        <svg viewBox="0 0 14 14"><polyline points="9 2 4 7 9 12"/></svg>
+      </button>
+      <div class="carousel-dots" id="carouselDots"></div>
+      <button class="carousel-btn" id="nextBtn" aria-label="Siguiente">
+        <svg viewBox="0 0 14 14"><polyline points="5 2 10 7 5 12"/></svg>
+      </button>
+    </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="footer-logo">tern</span>
+        <p class="footer-tagline">Movete por la ciudad<br>según tus propias reglas.</p>
+        <div class="footer-socials">
+          <a href="#" aria-label="Instagram">
+            <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+          </a>
+          <a href="#" aria-label="Facebook">
+            <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+          </a>
+          <a href="#" aria-label="YouTube">
+            <svg viewBox="0 0 24 24"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46A2.78 2.78 0 0 0 1.46 6.42 29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58 2.78 2.78 0 0 0 1.95 1.96C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.96-1.96A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="currentColor" stroke="none"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Navegación</h4>
+        <ul>
+          <li><a href="#hero">Inicio</a></li>
+          <li><a href="#descripcion">Acerca de</a></li>
+          <li><a href="#specs">Características</a></li>
+          <li><a href="#tecnologias">Tecnología</a></li>
+          <li><a href="#accesorios">Accesorios</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Contacto</h4>
+        <ul>
+          <li>Av. del Libertador 1234</li>
+          <li>Buenos Aires, Argentina</li>
+          <li><a href="mailto:info@ternbicycles.com">info@ternbicycles.com</a></li>
+          <li><a href="tel:+541148000000">+54 11 4800-0000</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 Tern Bicycles. Todos los derechos reservados.</span>
+      <div class="footer-bottom-links">
+        <a href="#">Privacidad</a>
+        <a href="#">Términos</a>
+      </div>
+    </div>
+    </div>
+  </footer>
+
+  <script>
+    // Navbar scroll
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 60);
+    });
+
+    // Mobile toggle
+    const navToggle = document.getElementById('navToggle');
+    const navLinks = document.getElementById('navLinks');
+    navToggle.addEventListener('click', () => navLinks.classList.toggle('open'));
+    navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+    // Fade up on scroll
+    const fadeEls = document.querySelectorAll('.fade-up');
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+    }, { threshold: 0.1 });
+    fadeEls.forEach(el => obs.observe(el));
+
+    // Tech points
+    document.querySelectorAll('.tech-point').forEach(p => {
+      p.addEventListener('click', () => {
+        const isActive = p.classList.contains('active');
+        document.querySelectorAll('.tech-point').forEach(x => x.classList.remove('active'));
+        if (!isActive) p.classList.add('active');
+      });
+    });
+
+    // Carousel
+    const track = document.getElementById('carouselTrack');
+    const cards = track.querySelectorAll('.acc-card');
+    const dotsContainer = document.getElementById('carouselDots');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    let currentIndex = 0;
+
+    function getVisible() { return window.innerWidth <= 640 ? 1 : window.innerWidth <= 900 ? 2 : 3; }
+    function totalSlides() { return Math.max(1, cards.length - getVisible() + 1); }
+
+    function buildDots() {
+      dotsContainer.innerHTML = '';
+      for (let i = 0; i < totalSlides(); i++) {
+        const dot = document.createElement('div');
+        dot.className = 'dot' + (i === currentIndex ? ' active' : '');
+        dot.addEventListener('click', () => goTo(i));
+        dotsContainer.appendChild(dot);
+      }
+    }
+
+    function goTo(index) {
+      const total = totalSlides();
+      currentIndex = (index + total) % total;
+      const cardWidth = cards[0].offsetWidth + 16;
+      track.style.transform = `translateX(-${currentIndex * cardWidth}px)`;
+      dotsContainer.querySelectorAll('.dot').forEach((d, i) => d.classList.toggle('active', i === currentIndex));
+    }
+
+    prevBtn.addEventListener('click', () => goTo(currentIndex - 1));
+    nextBtn.addEventListener('click', () => goTo(currentIndex + 1));
+    window.addEventListener('resize', () => { buildDots(); goTo(0); });
+    buildDots();
+
+    // Touch swipe
+    let touchStartX = 0;
+    track.addEventListener('touchstart', e => { touchStartX = e.touches[0].clientX; }, { passive: true });
+    track.addEventListener('touchend', e => {
+      const diff = touchStartX - e.changedTouches[0].clientX;
+      if (Math.abs(diff) > 40) goTo(diff > 0 ? currentIndex + 1 : currentIndex - 1);
+    });
+  </script>
+</body>
+</html>
